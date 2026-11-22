@@ -31,6 +31,7 @@ xkb_symbols "basic" {
     key <AC02> { [ s, S ] };                        // S > S
     // SKIP D                                       // D > BKSP
     key <AC04> { [ b , B ] };                       // F > B
+    key <AC05> { [ n , N ] };                       // G > N
 
 
     // SKIP Z                                       // Z > 0

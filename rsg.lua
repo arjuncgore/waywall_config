@@ -8,10 +8,10 @@ plug.setup({
     path = "~/.local/share/waywall/plugins",
     plugins = {
         u.plugin("temporary_ninbot"),
-        u.plugin("music_overlay", { overlay = false }),
         u.plugin("rsg_utils", { dependencies = { u.plugin("pie_lock") } }),
         u.plugin("paceman_overlay"),
         u.plugin("command_line"),
+        u.plugin("music_overlay", { overlay = false }),
     }
 })
 
