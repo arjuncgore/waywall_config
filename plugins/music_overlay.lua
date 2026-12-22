@@ -18,6 +18,6 @@ return function(opts)
             })
         end,
         name = "music_overlay",
-        update_on_load = false,
+        update_on_load = true,
     }
 end
