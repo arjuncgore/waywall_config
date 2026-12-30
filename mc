@@ -20,7 +20,7 @@ xkb_symbols "basic" {
     key <AD10> { [ 5, 5 ] };                        // 5 > 5 (P)
 
 
-    key <AD01> { [ o, O ] };                        // Q > O
+    key <AD07> { [ o, O ] };                        // Q > O (U)
     key <AD02> { [ w, W ] };                        // W > W
     key <AD03> { [ e, E ] };                        // E > E
     key <AD04> { [ r, R ] };                        // R > R

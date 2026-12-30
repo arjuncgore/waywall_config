@@ -23,6 +23,9 @@ return {
     ["A"] = "L",
     -- Remove usage of A
 
+    ["Q"] = "U",
+    -- Remove usage of Q
+
     ["F1"] = "F8",
     -- Remove usage of F1
 
