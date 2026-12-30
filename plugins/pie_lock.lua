@@ -16,8 +16,8 @@ local cfg = {
     text = {
         enabled = true,
         text = "unlocked",
-        x = 2300,
-        y = 1382,
+        x = 1660,
+        y = 940,
         size = 4,
         color = "#9FA32B",
     },

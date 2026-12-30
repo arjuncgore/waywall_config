@@ -1,8 +1,8 @@
 local cfg = {
     username = "goreay",
     look = {
-        X = 300,
-        Y = 1000,
+        X = 50,
+        Y = 750,
         color = '#000000',
         bold = true,
         size = 3

@@ -10,17 +10,18 @@ local normal_sens = 8.0
 local tall_sens   = 0.2
 
 -- Resolutions
-NORMAL            = { x = 2560, y = 1440 }
-THIN              = { x = 350, y = 1440 }
-WIDE              = { x = 2560, y = 400 }
+NORMAL            = { x = 1920, y = 1080 }
+THIN              = { x = 330, y = 1080 }
+WIDE              = { x = 1920, y = 300 }
 TALL              = { x = 384, y = 16384 }
-ED                = { x = 1500, y = 1440 }
+ED                = { x = 1250, y = 1080 }
 
 -- Mirrors
-PIE               = { x = 1517, y = 665, size = 4, border = 5 }
-E_COUNTER         = { x = 1500, y = 400, size = 7, shadow = 7 }
-PERCENTAGES       = { x = 1568, y = 1050, size = 8, shadow = 8 }
-GLOWDAR           = { x = 2258, y = 1080, size = 8, shadow = 8 }
+E_COUNTER         = { x = 1300, y = 300, size = 5, shadow = 5 }
+PIE               = { x = 1270, y = 420, size = 3, border = 5 }
+PERCENTAGES       = { x = 1340, y = 750, size = 5, shadow = 5 }
+EYE_MEASURE       = { x = 24, y = 350, size = 4 }
+GLOWDAR           = { x = 1637, y = 725, size = 7, shadow = 7, main = "#FFFFFF", bg = "#000000" }
 
 local keys        = {
     thin           = "*-Alt_L",
@@ -102,6 +103,7 @@ local remaps          = require("modules.remaps")
 local remaps_disabled = {
     ["MB4"] = "F3",
     ["LEFTALT"] = "LEFTCTRL",
+    ["LEFTCTRL"] = "LEFTALT",
 }
 
 -- Plug.waywall
@@ -128,6 +130,7 @@ package.path = package.path .. ";" .. waywall_share .. "/plug/?/init.lua" .. ";"
 -- ==== HELPERS ====
 NORMAL_REMAPS = remaps
 PIE_MIRRORS = true
+SHOW_FLOATING = function() return false end
 local thin_active = false
 local remaps_active = true
 local remaps_text = nil
@@ -196,7 +199,6 @@ local hex_to_vec = function(var, hex)
     return "const vec4 " .. var .. " = vec4(" .. r .. ", " .. g .. ", " .. b .. ", " .. a .. ");"
 end
 
-
 local compile_colors = function(colors)
     local output = "precision highp float;\n\n"
 
@@ -237,7 +239,6 @@ local config = {
         tearing = true,
     },
 }
-
 
 -- ==== MIRRORS ====
 config.shaders = {}
@@ -353,7 +354,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = THIN.x - 93, y = THIN.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x, y = PERCENTAGES.y, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 2,
+            depth = 4,
             shader = text,
         },
         THIN.x, THIN.y,
@@ -363,7 +364,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = THIN.x - 93, y = THIN.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x + PERCENTAGES.shadow, y = PERCENTAGES.y + PERCENTAGES.shadow, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 1,
+            depth = 3,
             shader = text_bg,
         },
         THIN.x, THIN.y,
@@ -373,7 +374,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = TALL.x - 93, y = TALL.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x, y = PERCENTAGES.y, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 2,
+            depth = 4,
             shader = text,
         },
         TALL.x, TALL.y,
@@ -383,7 +384,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = TALL.x - 93, y = TALL.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x + PERCENTAGES.shadow, y = PERCENTAGES.y + PERCENTAGES.shadow, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 1,
+            depth = 3,
             shader = text_bg,
         },
         TALL.x, TALL.y,
@@ -392,7 +393,7 @@ for idx, theme in ipairs(THEMES) do
     helpers2.res_mirror( -- Eye Measure
         {
             src = { x = TALL.x / 2 - 15, y = TALL.y / 2 - 290, w = 30, h = 580 },
-            dst = { x = 94, y = 470, w = 900, h = 500 },
+            dst = { x = EYE_MEASURE.x, y = EYE_MEASURE.y, w = EYE_MEASURE.size * 180, h = EYE_MEASURE.size * 100 },
             depth = 2,
         },
         TALL.x, TALL.y,
@@ -405,7 +406,7 @@ for idx, theme in ipairs(THEMES) do
                 src = { x = NORMAL.x - 93, y = NORMAL.y - 221 + 8 * i, w = 33, h = 9 },
                 dst = { x = GLOWDAR.x, y = GLOWDAR.y, w = 33 * GLOWDAR.size, h = 9 * GLOWDAR.size },
                 depth = 3,
-                color_key = { input = "#4de1ca", output = "#E6B057" }
+                color_key = { input = "#4de1ca", output = GLOWDAR.main }
             },
             0, 0,
             function() return THEME == idx end
@@ -415,7 +416,7 @@ for idx, theme in ipairs(THEMES) do
                 src = { x = NORMAL.x - 93, y = NORMAL.y - 221 + 8 * i, w = 33, h = 9 },
                 dst = { x = GLOWDAR.x + GLOWDAR.shadow, y = GLOWDAR.y + GLOWDAR.shadow, w = 33 * GLOWDAR.size, h = 9 * GLOWDAR.size },
                 depth = 2,
-                color_key = { input = "#4de1ca", output = "#000000" }
+                color_key = { input = "#4de1ca", output = GLOWDAR.bg }
             },
             0, 0,
             function() return THEME == idx end
@@ -424,7 +425,7 @@ for idx, theme in ipairs(THEMES) do
     helpers2.res_mirror( -- Chat
         {
             src = { x = 53, y = THIN.y - 49, w = 81, h = 9 },
-            dst = { x = 200, y = 1080, w = 81 * 8, h = 9 * 8 },
+            dst = { x = 100, y = 980, w = 81 * 6, h = 9 * 6 },
             depth = 3,
             color_key = { input = "#FBFBFB", output = theme.colors.text_color }
         },
@@ -434,11 +435,31 @@ for idx, theme in ipairs(THEMES) do
     helpers2.res_mirror( -- Chat Shadow
         {
             src = { x = 53, y = THIN.y - 49, w = 81, h = 9 },
-            dst = { x = 200 + 8, y = 1080 + 8, w = 81 * 8, h = 9 * 8 },
+            dst = { x = 100 + 8, y = 980 + 8, w = 81 * 6, h = 9 * 6 },
             depth = 2,
             color_key = { input = "#FBFBFB", output = theme.colors.text_bg_color },
         },
         THIN.x, THIN.y,
+        function() return THEME == idx end
+    )
+    helpers2.res_mirror( -- Difficulty
+        {
+            src = { x = 336, y = 692, w = 20, h = 28 },
+            dst = { x = 936, y = 870, w = 20 * 2, h = 28 * 2 },
+            depth = 3,
+            color_key = { input = "#DDDDDD", output = "#9FA32B" }
+        },
+        0, 0,
+        function() return THEME == idx end
+    )
+    helpers2.res_mirror( -- Difficulty Shadow
+        {
+            src = { x = 336, y = 692, w = 20, h = 28 },
+            dst = { x = 936 + 8, y = 870 + 8, w = 20 * 2, h = 28 * 2 },
+            depth = 2,
+            color_key = { input = "#DDDDDD", output = theme.colors.text_bg_color },
+        },
+        0, 0,
         function() return THEME == idx end
     )
 
@@ -495,7 +516,7 @@ for idx, theme in ipairs(THEMES) do
     helpers2.res_image( -- Measuring Overlay
         measuring_overlay,
         {
-            dst = { x = 94, y = 470, w = 900, h = 500 },
+            dst = { x = EYE_MEASURE.x, y = EYE_MEASURE.y, w = EYE_MEASURE.size * 180, h = EYE_MEASURE.size * 100 },
             depth = 3,
         },
         TALL.x, TALL.y,
@@ -600,9 +621,10 @@ config.actions = {
         if not is_ninb_running() then
             -- waywall.exec("java -Dawt.useSystemAAFontSettings=on -jar " .. nb_path)
             waywall.exec("ninjabrain-bot")
+            SHOW_FLOATING(true)
             waywall.show_floating(true)
         else
-            helpers.toggle_floating()
+            SHOW_FLOATING(not waywall.floating_shown())
         end
     end,
 
@@ -612,7 +634,7 @@ config.actions = {
         if is_pacem_running() then
             print("Paceman Already Running")
             paceman_text = waywall.text("Paceman Already Running",
-                { x = 10, y = 1390, color = "#FFFFFF", size = 3 })
+                { x = 10, y = 1020, color = "#FFFFFF", size = 3 })
             waywall.sleep(1500)
             paceman_text:close()
             paceman_text = nil
@@ -621,7 +643,7 @@ config.actions = {
             waywall.exec("paceman-tracker --nogui")
             print("Paceman Running")
             paceman_text = waywall.text("Paceman Running",
-                { x = 10, y = 1390, color = "#FFFFFF", size = 3 })
+                { x = 10, y = 1020, color = "#FFFFFF", size = 3 })
             waywall.sleep(1500)
             paceman_text:close()
             paceman_text = nil
@@ -636,7 +658,7 @@ config.actions = {
             remaps_active = false
             waywall.set_remaps(remaps_disabled)
             waywall.set_keymap({ layout = nil })
-            remaps_text = waywall.text("Chat Mode", { x = 7, y = 1382, color = "#9FA32B", size = 4 })
+            remaps_text = waywall.text("Chat Mode", { x = 7, y = 1020, color = "#9FA32B", size = 4 })
         else
             remaps_active = true
             waywall.set_remaps(remaps)
