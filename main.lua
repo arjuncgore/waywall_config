@@ -441,6 +441,26 @@ for idx, theme in ipairs(THEMES) do
         THIN.x, THIN.y,
         function() return THEME == idx end
     )
+    helpers2.res_mirror( -- Difficulty
+        {
+            src = { x = 336, y = 692, w = 20, h = 28 },
+            dst = { x = 936, y = 870, w = 20 * 2, h = 28 * 2 },
+            depth = 3,
+            color_key = { input = "#DDDDDD", output = "#9FA32B" }
+        },
+        0, 0,
+        function() return THEME == idx end
+    )
+    helpers2.res_mirror( -- Difficulty Shadow
+        {
+            src = { x = 336, y = 692, w = 20, h = 28 },
+            dst = { x = 936 + 8, y = 870 + 8, w = 20 * 2, h = 28 * 2 },
+            depth = 2,
+            color_key = { input = "#DDDDDD", output = theme.colors.text_bg_color },
+        },
+        0, 0,
+        function() return THEME == idx end
+    )
 
 
     -- ==== IMAGES ====
