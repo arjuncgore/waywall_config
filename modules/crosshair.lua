@@ -5,8 +5,8 @@ local crosshair_image = nil
 local crosshair_active = nil
 
 local example_cfg = {
-    resx = 2560,
-    resy = 1440,
+    resx = 1920,
+    resy = 1080,
     size = 30,
     key = "Shift-I",
     path = os.getenv("HOME") .. "/.config/waywall/resources/crosshair.png",

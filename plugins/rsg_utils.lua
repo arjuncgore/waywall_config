@@ -3,12 +3,12 @@ local waywall = require("waywall")
 local cfg = {
     fast_reset = "MB5",
     main_reset = "F6",
-    thin_res = { w = 350, h = 1440 },
+    thin_res = { w = 330, h = 1080 },
     text = {
         enabled = true,
         text = "reset mode",
         x = 10,
-        y = 1382,
+        y = 1020,
         size = 4,
         color = "#9FA32B"
     }
