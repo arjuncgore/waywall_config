@@ -130,6 +130,7 @@ package.path = package.path .. ";" .. waywall_share .. "/plug/?/init.lua" .. ";"
 -- ==== HELPERS ====
 NORMAL_REMAPS = remaps
 PIE_MIRRORS = true
+SHOW_FLOATING = function() return false end
 local thin_active = false
 local remaps_active = true
 local remaps_text = nil
@@ -620,9 +621,10 @@ config.actions = {
         if not is_ninb_running() then
             -- waywall.exec("java -Dawt.useSystemAAFontSettings=on -jar " .. nb_path)
             waywall.exec("ninjabrain-bot")
+            SHOW_FLOATING(true)
             waywall.show_floating(true)
         else
-            helpers.toggle_floating()
+            SHOW_FLOATING(not waywall.floating_shown())
         end
     end,
 
