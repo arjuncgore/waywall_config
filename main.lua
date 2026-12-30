@@ -102,6 +102,7 @@ local remaps          = require("modules.remaps")
 local remaps_disabled = {
     ["MB4"] = "F3",
     ["LEFTALT"] = "LEFTCTRL",
+    ["LEFTCTRL"] = "LEFTALT",
 }
 
 -- Plug.waywall
@@ -196,7 +197,6 @@ local hex_to_vec = function(var, hex)
     return "const vec4 " .. var .. " = vec4(" .. r .. ", " .. g .. ", " .. b .. ", " .. a .. ");"
 end
 
-
 local compile_colors = function(colors)
     local output = "precision highp float;\n\n"
 
@@ -237,7 +237,6 @@ local config = {
         tearing = true,
     },
 }
-
 
 -- ==== MIRRORS ====
 config.shaders = {}
@@ -353,7 +352,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = THIN.x - 93, y = THIN.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x, y = PERCENTAGES.y, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 2,
+            depth = 4,
             shader = text,
         },
         THIN.x, THIN.y,
@@ -363,7 +362,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = THIN.x - 93, y = THIN.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x + PERCENTAGES.shadow, y = PERCENTAGES.y + PERCENTAGES.shadow, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 1,
+            depth = 3,
             shader = text_bg,
         },
         THIN.x, THIN.y,
@@ -373,7 +372,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = TALL.x - 93, y = TALL.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x, y = PERCENTAGES.y, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 2,
+            depth = 4,
             shader = text,
         },
         TALL.x, TALL.y,
@@ -383,7 +382,7 @@ for idx, theme in ipairs(THEMES) do
         {
             src = { x = TALL.x - 93, y = TALL.y - 221, w = 33, h = 25 },
             dst = { x = PERCENTAGES.x + PERCENTAGES.shadow, y = PERCENTAGES.y + PERCENTAGES.shadow, w = 33 * PERCENTAGES.size, h = 25 * PERCENTAGES.size },
-            depth = 1,
+            depth = 3,
             shader = text_bg,
         },
         TALL.x, TALL.y,
@@ -405,7 +404,7 @@ for idx, theme in ipairs(THEMES) do
                 src = { x = NORMAL.x - 93, y = NORMAL.y - 221 + 8 * i, w = 33, h = 9 },
                 dst = { x = GLOWDAR.x, y = GLOWDAR.y, w = 33 * GLOWDAR.size, h = 9 * GLOWDAR.size },
                 depth = 3,
-                color_key = { input = "#4de1ca", output = "#E6B057" }
+                color_key = { input = "#4de1ca", output = GLOWDAR.main }
             },
             0, 0,
             function() return THEME == idx end
@@ -415,7 +414,7 @@ for idx, theme in ipairs(THEMES) do
                 src = { x = NORMAL.x - 93, y = NORMAL.y - 221 + 8 * i, w = 33, h = 9 },
                 dst = { x = GLOWDAR.x + GLOWDAR.shadow, y = GLOWDAR.y + GLOWDAR.shadow, w = 33 * GLOWDAR.size, h = 9 * GLOWDAR.size },
                 depth = 2,
-                color_key = { input = "#4de1ca", output = "#000000" }
+                color_key = { input = "#4de1ca", output = GLOWDAR.bg }
             },
             0, 0,
             function() return THEME == idx end
@@ -495,7 +494,7 @@ for idx, theme in ipairs(THEMES) do
     helpers2.res_image( -- Measuring Overlay
         measuring_overlay,
         {
-            dst = { x = 94, y = 470, w = 900, h = 500 },
+            dst = { x = EYE_MEASURE.x, y = EYE_MEASURE.y, w = EYE_MEASURE.size * 180, h = EYE_MEASURE.size * 100 },
             depth = 3,
         },
         TALL.x, TALL.y,
